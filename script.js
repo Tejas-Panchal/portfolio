@@ -333,6 +333,17 @@
     });
   }
 
+  // Back to top / brand logo scroll (header is sticky, so #top alone won't scroll up)
+  document.querySelectorAll('a[href="#top"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      if (location.hash && history.replaceState) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+    });
+  });
+
   // Active nav link on scroll
   var sections = document.querySelectorAll('main section[id]');
   if ('IntersectionObserver' in window && sections.length && navLinks.length) {
