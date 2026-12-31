@@ -1,8 +1,1092 @@
-<html>
+<!doctype html>
+<html lang="en">
   <head>
-    <title>Portfolio</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tejas Panchal — Software Engineer & Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Tejas Panchal — Computer Engineering graduate building full-stack web apps, TypeScript/Node.js backends, and custom Flutter mobile experiences."
+    />
+    <meta name="author" content="Tejas Panchal" />
+    <meta property="og:title" content="Tejas Panchal — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Full-stack & mobile developer. SIH 2025 Grand Finalist, 3× Odoo Hackathon Finalist, 585 LeetCode problems solved."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tejaspanchal.me/" />
+    <meta property="og:image" content="https://tejaspanchal.me/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://tejaspanchal.me/og-image.png" />
+    <meta name="theme-color" content="#0b0a0f" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0a0f'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%23c56bff' stroke-opacity='0.75' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f1edf7' font-family='monospace' font-size='26' font-weight='700'%3ETP%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div><h1>Tejas Panchal</h1></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Tejas Panchal Home">
+          <span class="brand-mark">TP</span>
+          <span class="brand-text"
+            >tejaspanchal.me<span class="cursor-blink" aria-hidden="true"
+              >_</span
+            ></span
+          >
+        </a>
+
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="#projects">Projects</a>
+          <a href="#github">GitHub</a>
+          <a href="#leetcode">LeetCode</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            class="cmdk-trigger"
+            id="cmdk-trigger"
+            type="button"
+            aria-label="Open command palette"
+            title="Command Palette (Ctrl+K)"
+          >
+            <span class="cmdk-trigger-label">⌘K</span>
+            <span class="cmdk-trigger-hint">Ctrl+K</span>
+          </button>
+          <button
+            class="icon-btn menu-btn"
+            id="menu-toggle"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg
+              class="icon-menu"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="square"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+            <svg
+              class="icon-close"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="square"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-nav" id="mobile-nav" hidden>
+        <a href="#projects">Projects</a>
+        <a href="#github">GitHub</a>
+        <a href="#leetcode">LeetCode</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero section">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
+
+        <div class="container hero-layout">
+          <div class="hero-content">
+            <div class="status-pill hero-enter" style="--d: 0ms">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>OPEN_TO_WORK // SOFTWARE ENGINEER</span>
+            </div>
+
+            <h1 class="hero-title hero-enter" style="--d: 80ms">
+              Tejas Panchal
+              <span class="hero-subtitle"
+                >Full-Stack &amp; Mobile Engineer</span
+              >
+            </h1>
+
+            <p class="hero-lead hero-enter" style="--d: 160ms">
+              Computer Engineering graduate building reliable web backends,
+              full-stack applications, and custom Flutter apps with React,
+              TypeScript, Node.js, Python, and SQL/NoSQL databases.
+            </p>
+
+            <div class="hero-cta hero-enter" style="--d: 240ms">
+              <a class="btn btn-primary" href="#projects">
+                View Projects
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="square"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 5l7 7-7 7"></path>
+                </svg>
+              </a>
+              <a class="btn btn-secondary" href="#contact">Get in Touch</a>
+            </div>
+
+            <div
+              class="social-row hero-enter"
+              style="--d: 320ms"
+              aria-label="Social links"
+            >
+              <a
+                href="https://github.com/Tejas-Panchal"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                aria-label="GitHub profile"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"
+                  ></path>
+                </svg>
+                <span>GitHub</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/tejas-panchal-027153296"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                aria-label="LinkedIn profile"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"
+                  ></path>
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href="https://leetcode.com/u/Tejas-Panchal"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                aria-label="LeetCode profile"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="square"
+                  aria-hidden="true"
+                >
+                  <path d="M14.5 4 7 11.5a2.1 2.1 0 0 0 0 3l5 5"></path>
+                  <path d="M10.5 13h8"></path>
+                </svg>
+                <span>LeetCode</span>
+              </a>
+              <a
+                href="mailto:tejaspanchal040@gmail.com"
+                class="social-link"
+                aria-label="Send email"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="square"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="5" width="18" height="14"></rect>
+                  <path d="m3 7 9 6 9-6"></path>
+                </svg>
+                <span>Email</span>
+              </a>
+            </div>
+          </div>
+
+          <aside
+            class="hero-card spotlight hero-enter"
+            style="--d: 200ms"
+            aria-label="Developer spec card"
+          >
+            <div class="hero-card-header">
+              <span class="mono-label">~/profile/snapshot.json</span>
+              <span class="mono-dim">GUJARAT, IN</span>
+            </div>
+
+            <pre
+              class="spec-code"
+              aria-hidden="true"
+            ><code><span class="tok-punc">{</span>
+  <span class="tok-key">"name"</span><span class="tok-punc">:</span> <span class="tok-str">"Tejas Panchal"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"degree"</span><span class="tok-punc">:</span> <span class="tok-str">"B.E. Computer Eng."</span><span class="tok-punc">,</span>
+  <span class="tok-key">"focus"</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str">"Backend"</span><span class="tok-punc">,</span> <span class="tok-str">"Full-Stack"</span><span class="tok-punc">],</span>
+  <span class="tok-key">"editor"</span><span class="tok-punc">:</span> <span class="tok-str">"Vim"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"leetcode"</span><span class="tok-punc">:</span> <span class="tok-num" data-stat="lc-total">585</span>
+<span class="tok-punc">}</span></code></pre>
+
+            <div class="metric-grid">
+              <div class="metric-item">
+                <span class="metric-value" data-stat="lc-total">585</span>
+                <span class="metric-label">LeetCode</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">89.78%</span>
+                <span class="metric-label">TCS NQT</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">SIH '25</span>
+                <span class="metric-label">Finalist</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">3×</span>
+                <span class="metric-label">Odoo Finalist</span>
+              </div>
+            </div>
+
+            <div class="hero-card-footer">
+              <span class="mono-dim">STATUS</span>
+              <span class="mono-accent"
+                >READY_TO_SHIP<span class="cursor-blink" aria-hidden="true"
+                  >_</span
+                ></span
+              >
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="section-index">01 // SELECTED_WORK</p>
+              <h2 class="section-title">Featured Projects</h2>
+            </div>
+            <div
+              class="filter-group"
+              role="tablist"
+              aria-label="Filter projects by category"
+            >
+              <button
+                class="filter-btn is-active"
+                type="button"
+                data-filter="all"
+                role="tab"
+                aria-selected="true"
+              >
+                All
+              </button>
+              <button
+                class="filter-btn"
+                type="button"
+                data-filter="backend"
+                role="tab"
+                aria-selected="false"
+              >
+                Backend
+              </button>
+              <button
+                class="filter-btn"
+                type="button"
+                data-filter="fullstack"
+                role="tab"
+                aria-selected="false"
+              >
+                Full-Stack
+              </button>
+              <button
+                class="filter-btn"
+                type="button"
+                data-filter="mobile"
+                role="tab"
+                aria-selected="false"
+              >
+                Mobile
+              </button>
+            </div>
+          </div>
+
+          <div class="projects-grid" id="projects-grid">
+            <article
+              class="project-card spotlight reveal"
+              data-category="backend"
+              data-index="01"
+            >
+              <span class="corner corner-tl" aria-hidden="true"></span>
+              <span class="corner corner-tr" aria-hidden="true"></span>
+              <span class="corner corner-bl" aria-hidden="true"></span>
+              <span class="corner corner-br" aria-hidden="true"></span>
+
+              <div class="project-top">
+                <span class="project-type">BACKEND // API</span>
+                <a
+                  class="project-ext"
+                  href="https://github.com/Tejas-Panchal/sravas"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Sravas source code on GitHub"
+                >
+                  <span>GitHub</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="14"
+                    height="14"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="square"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+              <h3 class="project-title">Sravas</h3>
+              <p class="project-summary">
+                Video sharing backend engineered in TypeScript and Node.js with
+                secure authentication, media workflows, and rich channel
+                analytics pipelines.
+              </p>
+              <ul class="project-points">
+                <li>
+                  JWT authentication with HTTP-only cookies, bcrypt password
+                  hashing, and token refresh.
+                </li>
+                <li>
+                  MongoDB aggregation pipelines for channel profiles, subscriber
+                  counts, and watch history.
+                </li>
+                <li>RESTful API design with Cloudinary media integration.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">TypeScript</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">MongoDB</span>
+                <span class="tag">REST API</span>
+                <span class="tag">JWT</span>
+                <span class="tag">Cloudinary</span>
+              </div>
+            </article>
+
+            <article
+              class="project-card spotlight reveal"
+              data-category="fullstack"
+              data-index="02"
+            >
+              <span class="corner corner-tl" aria-hidden="true"></span>
+              <span class="corner corner-tr" aria-hidden="true"></span>
+              <span class="corner corner-bl" aria-hidden="true"></span>
+              <span class="corner corner-br" aria-hidden="true"></span>
+
+              <div class="project-top">
+                <span class="project-type">FULL-STACK // MERN</span>
+                <a
+                  class="project-ext"
+                  href="https://github.com/Tejas-Panchal/One_Piece_Odoo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="QuickDesk source code on GitHub"
+                >
+                  <span>GitHub</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="14"
+                    height="14"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="square"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+              <h3 class="project-title">QuickDesk</h3>
+              <p class="project-summary">
+                Support ticketing platform built on the MERN stack with tiered
+                role-based access control, predictable client state, and full
+                ticket lifecycle management.
+              </p>
+              <ul class="project-points">
+                <li>
+                  Engineered RBAC across three user tiers to enforce granular
+                  data permissions.
+                </li>
+                <li>
+                  Built full CRUD workflows for support tickets with dynamic
+                  lifecycle status tracking.
+                </li>
+                <li>
+                  Managed global frontend state predictably using Redux Toolkit
+                  and Axios.
+                </li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">MongoDB</span>
+                <span class="tag">Express</span>
+                <span class="tag">React</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">Redux Toolkit</span>
+                <span class="tag">JWT</span>
+              </div>
+            </article>
+
+            <article
+              class="project-card spotlight reveal"
+              data-category="mobile"
+              data-index="03"
+            >
+              <span class="corner corner-tl" aria-hidden="true"></span>
+              <span class="corner corner-tr" aria-hidden="true"></span>
+              <span class="corner corner-bl" aria-hidden="true"></span>
+              <span class="corner corner-br" aria-hidden="true"></span>
+
+              <div class="project-top">
+                <span class="project-type">MOBILE // FLUTTER</span>
+                <a
+                  class="project-ext"
+                  href="https://github.com/Tejas-Panchal/nityk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Nityk source code on GitHub"
+                >
+                  <span>GitHub</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="14"
+                    height="14"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="square"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+              <h3 class="project-title">Nityk</h3>
+              <p class="project-summary">
+                Task, habit, and logging app built in Flutter from the ground up
+                with local SQLite persistence, custom navigation, and zero
+                Material dependencies.
+              </p>
+              <ul class="project-points">
+                <li>
+                  Zero Material dependencies with a bespoke UI layer and local
+                  SQLite storage.
+                </li>
+                <li>
+                  Custom navigation system built on WidgetsApp, IndexedStack,
+                  and stack push/pop.
+                </li>
+                <li>
+                  GitHub Actions CI/CD with automated analysis, test gates, and
+                  signed split-per-abi APKs.
+                </li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Flutter</span>
+                <span class="tag">Dart</span>
+                <span class="tag">SQLite</span>
+                <span class="tag">GitHub Actions</span>
+                <span class="tag">CI/CD</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="more-repos reveal">
+            <div class="more-repos-head">
+              <h3 class="sub-heading">More on GitHub</h3>
+              <a
+                href="https://github.com/Tejas-Panchal?tab=repositories"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+              >
+                View all repositories →
+              </a>
+            </div>
+            <div class="mini-grid">
+              <a
+                class="mini-card spotlight"
+                href="https://github.com/Tejas-Panchal/nityktodo"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="mini-top">
+                  <span class="mini-name">nityktodo</span>
+                  <span class="mini-lang">Dart</span>
+                </div>
+                <p class="mini-desc">
+                  Task management app built with Flutter and a custom UI.
+                </p>
+              </a>
+              <a
+                class="mini-card spotlight"
+                href="https://github.com/Tejas-Panchal/webflyx"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="mini-top">
+                  <span class="mini-name">webflyx</span>
+                  <span class="mini-lang">Web</span>
+                </div>
+                <p class="mini-desc">
+                  Web project repository hosted on GitHub.
+                </p>
+              </a>
+              <a
+                class="mini-card spotlight"
+                href="https://github.com/Tejas-Panchal/Tic_Tac_Toe"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="mini-top">
+                  <span class="mini-name">Tic_Tac_Toe</span>
+                  <span class="mini-lang">GDScript</span>
+                </div>
+                <p class="mini-desc">
+                  Interactive Tic-Tac-Toe game implemented in GDScript.
+                </p>
+              </a>
+              <a
+                class="mini-card spotlight"
+                href="https://github.com/Tejas-Panchal/asteroids"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="mini-top">
+                  <span class="mini-name">asteroids</span>
+                  <span class="mini-lang">Python</span>
+                </div>
+                <p class="mini-desc">
+                  Classic Asteroids arcade game built via the boot.dev course.
+                </p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GitHub & LeetCode Stats -->
+      <section class="section" id="github">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="section-index">02 // OPEN_SOURCE</p>
+              <h2 class="section-title">GitHub Stats</h2>
+            </div>
+            <a
+              href="https://github.com/Tejas-Panchal"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-link"
+            >
+              @Tejas-Panchal →
+            </a>
+          </div>
+
+          <div class="gh-summary-strip reveal" aria-label="GitHub profile summary">
+            <div class="gh-stat-cell">
+              <span class="gh-stat-num" data-stat="gh-repos">11</span>
+              <span class="gh-stat-lbl">Public Repos</span>
+            </div>
+            <div class="gh-stat-cell">
+              <span class="gh-stat-num" data-stat="gh-stars">—</span>
+              <span class="gh-stat-lbl">Total Stars</span>
+            </div>
+            <div class="gh-stat-cell">
+              <span class="gh-stat-num" data-stat="gh-followers">—</span>
+              <span class="gh-stat-lbl">Followers</span>
+            </div>
+            <div class="gh-stat-cell">
+              <span class="gh-stat-num gh-stat-date" data-stat="stats-updated">Auto</span>
+              <span class="gh-stat-lbl">Stats Synced</span>
+            </div>
+          </div>
+
+          <div class="stats-grid reveal">
+            <div class="stat-card spotlight">
+              <img
+                src="https://streak-stats.demolab.com/?user=Tejas-Panchal&hide_border=true&background=13111a&stroke=282336&ring=c56bff&fire=c56bff&currStreakNum=f1edf7&sideNums=f1edf7&currStreakLabel=c56bff&sideLabels=a49cb3&dates=766e87&border_radius=0"
+                alt="Tejas Panchal GitHub contribution streak"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="stat-card spotlight">
+              <img
+                src="https://github-readme-activity-graph.vercel.app/graph?username=Tejas-Panchal&bg_color=13111a&color=a49cb3&line=c56bff&point=f1edf7&area=true&area_color=c56bff&hide_border=true&radius=0"
+                alt="Tejas Panchal GitHub contribution activity graph"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LeetCode Stats -->
+      <section class="section" id="leetcode">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="section-index">03 // DSA</p>
+              <h2 class="section-title">LeetCode Stats</h2>
+            </div>
+            <a
+              href="https://leetcode.com/u/Tejas-Panchal"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-link"
+            >
+              @Tejas-Panchal →
+            </a>
+          </div>
+
+          <div
+            class="lc-card spotlight reveal"
+            aria-label="LeetCode statistics for Tejas-Panchal"
+          >
+            <div class="lc-header">
+              <div>
+                <p class="lc-eyebrow">LEETCODE // @Tejas-Panchal</p>
+                <h3 class="lc-title">Problem Solving Snapshot</h3>
+              </div>
+              <a
+                href="https://leetcode.com/u/Tejas-Panchal"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-ext"
+              >
+                <span>View Profile</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="square"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+
+            <div class="lc-body">
+              <div class="lc-metrics">
+                <div class="lc-metric">
+                  <span class="lc-val lc-accent" data-stat="lc-total">585</span>
+                  <span class="lc-lbl">Total Solved</span>
+                </div>
+                <div class="lc-metric">
+                  <span class="lc-val" data-stat="lc-rating">1618</span>
+                  <span class="lc-lbl">Contest Rating</span>
+                </div>
+                <div class="lc-metric">
+                  <span class="lc-val" data-stat="lc-top">22.28%</span>
+                  <span class="lc-lbl">Top Worldwide</span>
+                </div>
+                <div class="lc-metric">
+                  <span class="lc-val" data-stat="lc-rank">#160,612</span>
+                  <span class="lc-lbl">Global Rank</span>
+                </div>
+              </div>
+
+              <div class="lc-bars">
+                <div class="lc-bar-row">
+                  <div class="lc-bar-meta">
+                    <span class="lc-diff lc-easy">EASY</span>
+                    <span class="lc-count" data-stat="lc-easy">169</span>
+                  </div>
+                  <div class="lc-track">
+                    <div class="lc-fill lc-fill-easy" data-stat-bar="lc-easy-pct" style="--w: 28.9%"></div>
+                  </div>
+                </div>
+
+                <div class="lc-bar-row">
+                  <div class="lc-bar-meta">
+                    <span class="lc-diff lc-med">MEDIUM</span>
+                    <span class="lc-count" data-stat="lc-med">308</span>
+                  </div>
+                  <div class="lc-track">
+                    <div class="lc-fill lc-fill-med" data-stat-bar="lc-med-pct" style="--w: 52.6%"></div>
+                  </div>
+                </div>
+
+                <div class="lc-bar-row">
+                  <div class="lc-bar-meta">
+                    <span class="lc-diff lc-hard">HARD</span>
+                    <span class="lc-count" data-stat="lc-hard">108</span>
+                  </div>
+                  <div class="lc-track">
+                    <div class="lc-fill lc-fill-hard" data-stat-bar="lc-hard-pct" style="--w: 18.5%"></div>
+                  </div>
+                </div>
+                <p class="lc-note" data-stat="lc-note">
+                  7 contests attended · Breakdown out of 585 accepted problems
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience & Education -->
+      <section class="section" id="experience">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="section-index">04 // JOURNEY</p>
+              <h2 class="section-title">Experience &amp; Education</h2>
+            </div>
+          </div>
+
+          <div class="ledger-list reveal" aria-label="Work experience">
+            <div class="ledger-label-row">
+              <span>EXPERIENCE</span>
+            </div>
+            <article class="ledger-row">
+              <div class="ledger-date">Aug 2026 — Oct 2026</div>
+              <div class="ledger-main">
+                <h3 class="ledger-role">Full-Stack Intern</h3>
+                <p class="ledger-org">Nistantritech</p>
+                <ul class="ledger-bullets">
+                  <li>Built and configured ThingsBoard dashboards for device monitoring and real-time data visualization.</li>
+                </ul>
+              </div>
+              <div class="ledger-meta">Ahmedabad, GJ</div>
+            </article>
+            <article class="ledger-row">
+              <div class="ledger-date">Jan 2026 — Apr 2026</div>
+              <div class="ledger-main">
+                <h3 class="ledger-role">Flutter Developer Intern</h3>
+                <p class="ledger-org">Haronex Technology</p>
+                <ul class="ledger-bullets">
+                  <li>Worked on <strong>Dropzey Water ERP (Supplier Side)</strong> — a Flutter app built with Riverpod, GoRouter, Dio, and WebSockets.</li>
+                  <li>Implemented workflows for orders, routes, customers, billing, reports, secure OTP auth, local notifications, and English/Gujarati localization.</li>
+                </ul>
+              </div>
+              <div class="ledger-meta">Anand, GJ</div>
+            </article>
+
+            <div class="ledger-label-row ledger-label-gap">
+              <span>EDUCATION</span>
+            </div>
+            <article class="ledger-row">
+              <div class="ledger-date">2022 — 2026</div>
+              <div class="ledger-main">
+                <h3 class="ledger-role">B.E. in Computer Engineering</h3>
+                <p class="ledger-org">Sardar Patel College of Engineering</p>
+              </div>
+              <div class="ledger-meta ledger-accent">CGPA: 7.36</div>
+            </article>
+          </div>
+
+          <div class="achievements-strip reveal" aria-label="Achievements">
+            <div class="ach-cell">
+              <span class="ach-num">SIH '25</span>
+              <span class="ach-text">Grand Finalist</span>
+            </div>
+            <div class="ach-cell">
+              <span class="ach-num">3×</span>
+              <span class="ach-text">Odoo Hackathon Finalist</span>
+            </div>
+            <div class="ach-cell">
+              <span class="ach-num" data-stat="lc-total">585</span>
+              <span class="ach-text" data-stat="lc-ach-sub">LeetCode Solved (108 Hard)</span>
+            </div>
+            <div class="ach-cell">
+              <span class="ach-num">89.78%</span>
+              <span class="ach-text">TCS iON NQT (Aug 2026)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="section" id="skills">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="section-index">05 // TOOLKIT</p>
+              <h2 class="section-title">Technical Skills</h2>
+            </div>
+          </div>
+
+          <div class="skills-bento reveal">
+            <div class="skill-card spotlight skill-span-2">
+              <div class="skill-head">
+                <span class="skill-cat">Languages</span>
+                <span class="skill-count">09</span>
+              </div>
+              <div class="tag-row">
+                <span class="tag">TypeScript</span>
+                <span class="tag">Python</span>
+                <span class="tag">Go</span>
+                <span class="tag">Java</span>
+                <span class="tag">C++</span>
+                <span class="tag">C</span>
+                <span class="tag">Dart</span>
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+              </div>
+            </div>
+
+            <div class="skill-card spotlight">
+              <div class="skill-head">
+                <span class="skill-cat">Web &amp; Mobile</span>
+                <span class="skill-count">06</span>
+              </div>
+              <div class="tag-row">
+                <span class="tag">ReactJS</span>
+                <span class="tag">AngularJS</span>
+                <span class="tag">Flutter</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">Redux Toolkit</span>
+                <span class="tag">RESTful APIs</span>
+              </div>
+            </div>
+
+            <div class="skill-card spotlight">
+              <div class="skill-head">
+                <span class="skill-cat">Databases</span>
+                <span class="skill-count">03</span>
+              </div>
+              <div class="tag-row">
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">MongoDB</span>
+                <span class="tag">SQLite</span>
+              </div>
+            </div>
+
+            <div class="skill-card spotlight skill-span-2">
+              <div class="skill-head">
+                <span class="skill-cat">Tools &amp; Environment</span>
+                <span class="skill-count">07</span>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Docker</span>
+                <span class="tag">Git</span>
+                <span class="tag">GitHub Actions</span>
+                <span class="tag">Postman</span>
+                <span class="tag">Linux</span>
+                <span class="tag">Vim</span>
+                <span class="tag">VS Code</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="section" id="about">
+        <div class="container">
+          <div class="about-grid">
+            <div class="reveal">
+              <p class="section-index">06 // ABOUT</p>
+              <h2 class="section-title">How I work &amp; what I care about</h2>
+            </div>
+            <div class="about-body reveal">
+              <p>
+                I'm a Computer Engineering graduate who enjoys working across
+                the stack—from designing clean REST APIs and database pipelines
+                to crafting responsive web and mobile interfaces without
+                unnecessary bloat.
+              </p>
+              <p>
+                My focus is on building reliable, maintainable software backed
+                by solid computer science fundamentals, sharpened through 585
+                LeetCode problems (108 Hard) and multiple national hackathons
+                including SIH 2025 and 3× Odoo Hackathons.
+              </p>
+
+              <div class="about-meta">
+                <div class="about-meta-row">
+                  <span class="skill-cat">Strengths</span>
+                  <p class="meta-line">
+                    Adaptability · Attention to Detail · Teamwork ·
+                    Problem-Solving
+                  </p>
+                </div>
+                <div class="about-meta-row">
+                  <span class="skill-cat">Spoken</span>
+                  <p class="meta-line">English · Gujarati · Hindi</p>
+                </div>
+                <div class="about-meta-row">
+                  <span class="skill-cat">Interests</span>
+                  <div class="tag-row">
+                    <span class="tag">Reading</span>
+                    <span class="tag">Running</span>
+                    <span class="tag">Interactive Technology</span>
+                    <span class="tag">Gaming</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section contact-section" id="contact">
+        <div class="container">
+          <div class="contact-card spotlight reveal">
+            <span class="corner corner-tl" aria-hidden="true"></span>
+            <span class="corner corner-tr" aria-hidden="true"></span>
+            <span class="corner corner-bl" aria-hidden="true"></span>
+            <span class="corner corner-br" aria-hidden="true"></span>
+
+            <p class="section-index">07 // CONTACT</p>
+            <h2 class="contact-title">
+              Let's build something reliable together.
+            </h2>
+            <p class="contact-lead">
+              I'm looking for a software engineering role where I can contribute
+              across the stack and grow with a strong team. Reach out anytime
+              via email or LinkedIn.
+            </p>
+
+            <div class="contact-actions">
+              <a
+                class="btn btn-primary"
+                href="mailto:tejaspanchal040@gmail.com"
+              >
+                tejaspanchal040@gmail.com
+              </a>
+              <button
+                class="btn btn-secondary"
+                id="copy-email"
+                type="button"
+                data-email="tejaspanchal040@gmail.com"
+              >
+                Copy Email
+              </button>
+            </div>
+
+            <div class="contact-details">
+              <a
+                href="https://github.com/Tejas-Panchal"
+                target="_blank"
+                rel="noopener noreferrer"
+                >github.com/Tejas-Panchal</a
+              >
+              <span aria-hidden="true">//</span>
+              <a
+                href="https://leetcode.com/u/Tejas-Panchal"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LeetCode</a
+              >
+              <span aria-hidden="true">//</span>
+              <a
+                href="https://www.linkedin.com/in/tejas-panchal-027153296"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LinkedIn</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span
+          >© <span id="year">2026</span> Tejas Panchal · Built sharp &amp;
+          static</span
+        >
+        <a href="#top" class="back-top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <div class="cmdk-backdrop" id="cmdk-backdrop" hidden>
+      <div
+        class="cmdk-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Command Palette"
+      >
+        <div class="cmdk-input-wrap">
+          <span class="cmdk-prompt" aria-hidden="true">&gt;</span>
+          <input
+            type="text"
+            id="cmdk-input"
+            class="cmdk-input"
+            placeholder="Jump to section, open link, or run command..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <kbd class="cmdk-kbd">ESC</kbd>
+        </div>
+        <ul class="cmdk-list" id="cmdk-list" role="listbox"></ul>
+        <div class="cmdk-footer">
+          <span><kbd>↑↓</kbd> navigate</span>
+          <span><kbd>↵</kbd> select</span>
+          <span><kbd>esc</kbd> close</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <script src="script.js"></script>
   </body>
 </html>
