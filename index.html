@@ -33,7 +33,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=7" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -434,48 +434,80 @@
 
               <div class="project-top">
                 <span class="project-type">FULL-STACK // MERN</span>
-                <a
-                  class="project-ext"
-                  href="https://github.com/Tejas-Panchal/QuickDesk"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="QuickDesk source code on GitHub"
-                >
-                  <span>GitHub</span>
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="14"
-                    height="14"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="square"
-                    aria-hidden="true"
+                <div class="project-links">
+                  <div class="live-wrap">
+                    <a
+                      class="project-ext project-ext-live"
+                      href="https://quickdesk.nityk.top"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="QuickDesk live demo"
+                    >
+                      <span>Live</span>
+                      <svg
+                        viewBox="0 0 24 24"
+                        width="14"
+                        height="14"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="square"
+                        aria-hidden="true"
+                      >
+                        <path d="M7 17 17 7M7 7h10v10"></path>
+                      </svg>
+                    </a>
+                    <a
+                      class="live-ask-popover"
+                      href="mailto:tejaspanchal040@gmail.com?subject=QuickDesk%20Live%20Access"
+                    >
+                      Did you ask? Email me →
+                    </a>
+                  </div>
+                  <a
+                    class="project-ext"
+                    href="https://github.com/Tejas-Panchal/QuickDesk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="QuickDesk source code on GitHub"
                   >
-                    <path d="M7 17 17 7M7 7h10v10"></path>
-                  </svg>
-                </a>
+                    <span>GitHub</span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="14"
+                      height="14"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="square"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 17 17 7M7 7h10v10"></path>
+                    </svg>
+                  </a>
+                </div>
               </div>
               <h3 class="project-title">QuickDesk</h3>
               <p class="project-summary">
-                Support ticketing platform built on the MERN stack with tiered
-                role-based access control, predictable client state, and full
-                ticket lifecycle management.
+                MERN support ticketing platform with 3-tier RBAC, Redux Toolkit
+                state, and full ticket lifecycle tracking.
               </p>
-              <ul class="project-points">
-                <li>
-                  Engineered RBAC across three user tiers to enforce granular
-                  data permissions.
-                </li>
-                <li>
-                  Built full CRUD workflows for support tickets with dynamic
-                  lifecycle status tracking.
-                </li>
-                <li>
-                  Managed global frontend state predictably using Redux Toolkit
-                  and Axios.
-                </li>
-              </ul>
+              <p class="project-note">
+                <strong>NOTE //</strong> Ask me first so I can turn up the live page.
+              </p>
+              <button
+                type="button"
+                class="project-preview"
+                data-gallery="quickdesk"
+                data-slide="0"
+                aria-label="View QuickDesk screenshots"
+              >
+                <img
+                  src="assets/quickdesk/dashboard-admin.png"
+                  alt="QuickDesk admin dashboard preview"
+                  loading="lazy"
+                />
+              </button>
               <div class="tag-row">
                 <span class="tag">MongoDB</span>
                 <span class="tag">Express</span>
@@ -1086,7 +1118,70 @@
       </div>
     </div>
 
+    <div class="lightbox-backdrop" id="lightbox-backdrop" hidden>
+      <div
+        class="lightbox-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Project Screenshots"
+      >
+        <div class="lightbox-header">
+          <div class="lightbox-meta">
+            <span class="lightbox-title" id="lightbox-title">QuickDesk</span>
+            <span class="lightbox-counter" id="lightbox-counter">1 / 6</span>
+          </div>
+          <button
+            type="button"
+            class="icon-btn lightbox-close"
+            id="lightbox-close"
+            aria-label="Close screenshots"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="square"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="lightbox-stage">
+          <button
+            type="button"
+            class="lightbox-nav lightbox-prev"
+            id="lightbox-prev"
+            aria-label="Previous screenshot"
+          >
+            &#8592;
+          </button>
+          <img
+            id="lightbox-img"
+            class="lightbox-img"
+            src=""
+            alt=""
+          />
+          <button
+            type="button"
+            class="lightbox-nav lightbox-next"
+            id="lightbox-next"
+            aria-label="Next screenshot"
+          >
+            &#8594;
+          </button>
+        </div>
+
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+        <div class="lightbox-thumbs" id="lightbox-thumbs" role="tablist" aria-label="Screenshot thumbnails"></div>
+      </div>
+    </div>
+
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
   </body>
 </html>

@@ -199,6 +199,7 @@
       { label: 'Filter: Backend Projects', group: 'Filter', action: function () { applyFilter('backend'); jumpTo('projects'); } },
       { label: 'Filter: Full-Stack Projects', group: 'Filter', action: function () { applyFilter('fullstack'); jumpTo('projects'); } },
       { label: 'Filter: Mobile Projects', group: 'Filter', action: function () { applyFilter('mobile'); jumpTo('projects'); } },
+      { label: 'View QuickDesk Screenshots', group: 'Action', action: function () { if (typeof openLightbox === 'function') openLightbox('quickdesk', 0); } },
       { label: 'Copy Email (tejaspanchal040@gmail.com)', group: 'Action', action: function () { copyEmail('tejaspanchal040@gmail.com'); } },
       { label: 'Open GitHub Profile', group: 'External', action: function () { window.open('https://github.com/Tejas-Panchal', '_blank', 'noopener,noreferrer'); } },
       { label: 'Open LeetCode Profile', group: 'External', action: function () { window.open('https://leetcode.com/u/Tejas-Panchal', '_blank', 'noopener,noreferrer'); } },
@@ -332,6 +333,139 @@
       el.classList.add('is-visible');
     });
   }
+
+  // Screenshot Lightbox Gallery
+  var galleries = {
+    quickdesk: {
+      title: 'QuickDesk — Screenshots',
+      items: [
+        {
+          src: 'assets/quickdesk/dashboard-admin.png',
+          caption: 'Admin Dashboard — Live ticket metrics, status & priority breakdown, and recent activity.'
+        },
+        {
+          src: 'assets/quickdesk/ticket-queues.png',
+          caption: 'Support Ticket Queues — Scoped queues (All, My, Unassigned, Created by Me) with search, filters, and sorting.'
+        },
+        {
+          src: 'assets/quickdesk/ticket-detail.png',
+          caption: 'Ticket Detail — 4-step lifecycle stepper, agent assignment controls, threaded replies, and community voting.'
+        },
+        {
+          src: 'assets/quickdesk/user-management.png',
+          caption: 'User Management — Role-based access control (End User, Support Agent, Admin) with instant role updates.'
+        },
+        {
+          src: 'assets/quickdesk/categories.png',
+          caption: 'Manage Categories — Create, rename, and delete ticket categories.'
+        },
+        {
+          src: 'assets/quickdesk/signin.png',
+          caption: 'Sign In — Clean authentication screen with demo quick-fill buttons for Admin, Agent, and User.'
+        }
+      ]
+    }
+  };
+
+  var lightboxBackdrop = document.getElementById('lightbox-backdrop');
+  var lightboxTitle = document.getElementById('lightbox-title');
+  var lightboxCounter = document.getElementById('lightbox-counter');
+  var lightboxImg = document.getElementById('lightbox-img');
+  var lightboxCaption = document.getElementById('lightbox-caption');
+  var lightboxThumbs = document.getElementById('lightbox-thumbs');
+  var lightboxClose = document.getElementById('lightbox-close');
+  var lightboxPrev = document.getElementById('lightbox-prev');
+  var lightboxNext = document.getElementById('lightbox-next');
+  var activeGallery = null;
+  var activeSlide = 0;
+
+  function renderLightbox() {
+    if (!activeGallery || !lightboxImg) return;
+    var items = activeGallery.items;
+    var item = items[activeSlide];
+    lightboxTitle.textContent = activeGallery.title;
+    lightboxCounter.textContent = activeSlide + 1 + ' / ' + items.length;
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.caption;
+    lightboxCaption.textContent = item.caption;
+
+    lightboxThumbs.querySelectorAll('.lightbox-thumb').forEach(function (thumb, idx) {
+      var active = idx === activeSlide;
+      thumb.classList.toggle('is-active', active);
+      thumb.setAttribute('aria-selected', String(active));
+    });
+  }
+
+  function openLightbox(name, startIndex) {
+    var gallery = galleries[name];
+    if (!gallery || !lightboxBackdrop) return;
+    activeGallery = gallery;
+    activeSlide = Number(startIndex) || 0;
+
+    lightboxThumbs.innerHTML = '';
+    gallery.items.forEach(function (item, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lightbox-thumb';
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-label', 'View screenshot ' + (idx + 1));
+      var img = document.createElement('img');
+      img.src = item.src;
+      img.alt = item.caption;
+      btn.appendChild(img);
+      btn.addEventListener('click', function () {
+        activeSlide = idx;
+        renderLightbox();
+      });
+      lightboxThumbs.appendChild(btn);
+    });
+
+    lightboxBackdrop.hidden = false;
+    document.body.style.overflow = 'hidden';
+    renderLightbox();
+    if (lightboxClose) lightboxClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightboxBackdrop || lightboxBackdrop.hidden) return;
+    lightboxBackdrop.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function stepLightbox(delta) {
+    if (!activeGallery) return;
+    var len = activeGallery.items.length;
+    activeSlide = (activeSlide + delta + len) % len;
+    renderLightbox();
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (trigger) {
+    trigger.addEventListener('click', function () {
+      openLightbox(trigger.getAttribute('data-gallery'), trigger.getAttribute('data-slide') || 0);
+    });
+  });
+
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightboxPrev) lightboxPrev.addEventListener('click', function () { stepLightbox(-1); });
+  if (lightboxNext) lightboxNext.addEventListener('click', function () { stepLightbox(1); });
+  if (lightboxBackdrop) {
+    lightboxBackdrop.addEventListener('click', function (e) {
+      if (e.target === lightboxBackdrop) closeLightbox();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (!lightboxBackdrop || lightboxBackdrop.hidden) return;
+    if (e.key === 'Escape') {
+      closeLightbox();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      stepLightbox(-1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      stepLightbox(1);
+    }
+  });
 
   // Back to top / brand logo scroll (header is sticky, so #top alone won't scroll up)
   document.querySelectorAll('a[href="#top"]').forEach(function (link) {
