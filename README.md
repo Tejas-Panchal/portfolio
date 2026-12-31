@@ -1,6 +1,6 @@
 # Tejas Panchal — Portfolio
 
-Static personal portfolio site deployed to [tejaspanchal.me](https://tejaspanchal.me) via GitHub Pages (`.github/workflows/static.yml`).
+Static personal portfolio site deployed to [portfolio.nityk.top](https://portfolio.nityk.top) via GitHub Pages (`.github/workflows/static.yml`).
 
 No build step or external runtime dependencies are required.
 
@@ -9,7 +9,7 @@ No build step or external runtime dependencies are required.
 - `index.html` — Semantic markup for hero, featured projects, GitHub repositories, live GitHub stats, experience, education, achievements, skills, about, and contact sections.
 - `styles.css` — Responsive dark-only stylesheet themed around `#c56bff` using CSS custom properties.
 - `script.js` — Mobile navigation, project category filtering, scroll-reveal animations, active nav tracking, and copy-to-clipboard email button.
-- `CNAME` — Custom domain configuration (`tejaspanchal.me`).
+- `CNAME` — Custom domain configuration (`portfolio.nityk.top`).
 
 ## Preview Locally
 
