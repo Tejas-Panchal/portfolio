@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-31T00:00:00Z",
+  "updated_at": "2027-01-01T05:03:40Z",
   "leetcode": {
     "username": "Tejas-Panchal",
     "total_solved": 585,
     "easy": 169,
     "medium": 308,
     "hard": 108,
-    "ranking": 160612,
+    "ranking": 160111,
     "rating": 1618,
     "top_percentage": 22.28,
     "contests_attended": 7
   },
   "github": {
     "username": "Tejas-Panchal",
-    "public_repos": 11,
-    "followers": null,
-    "total_stars": null
+    "public_repos": 16,
+    "followers": 7,
+    "total_stars": 1
   }
 }
