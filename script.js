@@ -8,7 +8,6 @@
   var navLinks = document.querySelectorAll('.nav a');
   var yearEl = document.getElementById('year');
   var progressBar = document.getElementById('scroll-progress');
-  var spotlights = document.querySelectorAll('.spotlight');
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var cmdkTrigger = document.getElementById('cmdk-trigger');
@@ -39,7 +38,7 @@
       navigator.clipboard
         .writeText(addr)
         .then(function () {
-          showToast('EMAIL_COPIED // ' + addr);
+          showToast('Copied ' + addr);
         })
         .catch(function () {
           showToast(addr);
@@ -59,17 +58,6 @@
     };
     window.addEventListener('scroll', updateProgress, { passive: true });
     updateProgress();
-  }
-
-  // Cursor-tracking spotlight on cards (desktop pointers only)
-  if (spotlights.length && !reducedMotion && window.matchMedia('(hover: hover)').matches) {
-    spotlights.forEach(function (card) {
-      card.addEventListener('pointermove', function (e) {
-        var rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', e.clientX - rect.left + 'px');
-        card.style.setProperty('--my', e.clientY - rect.top + 'px');
-      });
-    });
   }
 
   // Mobile menu
