@@ -393,6 +393,9 @@
       var active = idx === activeSlide;
       thumb.classList.toggle('is-active', active);
       thumb.setAttribute('aria-selected', String(active));
+      if (active && typeof thumb.scrollIntoView === 'function') {
+        thumb.scrollIntoView({ block: 'nearest', inline: 'center' });
+      }
     });
   }
 
@@ -452,6 +455,54 @@
     lightboxBackdrop.addEventListener('click', function (e) {
       if (e.target === lightboxBackdrop) closeLightbox();
     });
+  }
+
+  // Touch swipe navigation on lightbox image stage (mobile)
+  var lightboxStage = lightboxBackdrop ? lightboxBackdrop.querySelector('.lightbox-stage') : null;
+  if (lightboxStage && lightboxImg) {
+    var swipeStartX = 0;
+    var swipeStartY = 0;
+    var swipeDeltaX = 0;
+    var swipeLocked = null; // 'x' | 'y' | null
+
+    lightboxStage.addEventListener('touchstart', function (e) {
+      if (!activeGallery || e.touches.length !== 1) return;
+      swipeStartX = e.touches[0].clientX;
+      swipeStartY = e.touches[0].clientY;
+      swipeDeltaX = 0;
+      swipeLocked = null;
+    }, { passive: true });
+
+    lightboxStage.addEventListener('touchmove', function (e) {
+      if (!activeGallery || e.touches.length !== 1) return;
+      var dx = e.touches[0].clientX - swipeStartX;
+      var dy = e.touches[0].clientY - swipeStartY;
+
+      if (swipeLocked === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+        swipeLocked = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      }
+
+      if (swipeLocked === 'x') {
+        swipeDeltaX = dx;
+        lightboxImg.classList.add('is-dragging');
+        lightboxImg.style.transform = 'translateX(' + dx + 'px)';
+      }
+    }, { passive: true });
+
+    var finishSwipe = function () {
+      if (swipeLocked === 'x') {
+        lightboxImg.classList.remove('is-dragging');
+        lightboxImg.style.transform = '';
+        if (Math.abs(swipeDeltaX) >= 45) {
+          stepLightbox(swipeDeltaX < 0 ? 1 : -1);
+        }
+      }
+      swipeDeltaX = 0;
+      swipeLocked = null;
+    };
+
+    lightboxStage.addEventListener('touchend', finishSwipe, { passive: true });
+    lightboxStage.addEventListener('touchcancel', finishSwipe, { passive: true });
   }
 
   document.addEventListener('keydown', function (e) {

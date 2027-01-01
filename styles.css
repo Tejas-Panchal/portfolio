@@ -1864,6 +1864,9 @@ button {
   min-height: 240px;
   max-height: 60vh;
   overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .lightbox-img {
@@ -1871,6 +1874,12 @@ button {
   max-height: 60vh;
   object-fit: contain;
   display: block;
+  transition: transform 0.2s ease;
+  will-change: transform;
+}
+
+.lightbox-img.is-dragging {
+  transition: none;
 }
 
 .lightbox-nav {
